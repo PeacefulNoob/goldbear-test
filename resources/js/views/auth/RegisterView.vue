@@ -1,5 +1,5 @@
 <template>
-  <v-container class="d-flex justify-center align-center" style="height: 100vh;">
+  <v-main class="d-flex justify-center align-center" style="height: 100vh;">
     <v-row>
       <v-col cols="12" class="text-center">
         <img src="/assets/images/i-logo.png" alt="GoldBear Logo" class="mb-3" style="max-width: 150px;" />
@@ -24,10 +24,10 @@
         </v-card>
       </v-col>
     </v-row>
-    <v-snackbar v-model="showSnackbar" :color="snackbarColor" :timeout="4000">
+    <v-snackbar v-model="showSnackbar" :color="snackbarColor" :timeout="3000">
       {{ snackbarMessage }}
     </v-snackbar>
-  </v-container>
+  </v-main>
 </template>
 
 <script>

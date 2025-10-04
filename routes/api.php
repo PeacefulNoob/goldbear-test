@@ -4,6 +4,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\TaskController;
 
 /*
 |--------------------------------------------------------------------------
@@ -21,5 +22,8 @@ Route::prefix('v1')->group(function () {
     });
     Route::post('register', [AuthController::class, 'register']);
     
-    Route::middleware('auth:sanctum')->post('logout', [AuthController::class, 'logout']);
+    Route::group(['middleware' => ['auth:sanctum']], function () {
+            Route::post('logout', [AuthController::class, 'logout']);
+            Route::resource('tasks', TaskController::class);
+    });
 });

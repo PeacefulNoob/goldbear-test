@@ -1,7 +1,7 @@
 <template>
-    <v-container>
+    <v-app>
       <router-view />
-    </v-container>
+    </v-app>
 </template>
 <script>
 import { defineComponent } from 'vue';

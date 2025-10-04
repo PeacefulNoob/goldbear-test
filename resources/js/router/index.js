@@ -1,11 +1,13 @@
 import { createRouter, createWebHistory } from 'vue-router';
 import { isUserLoggedIn } from '@/auth/utils'
 
+import crud from './crud'
 
 import DashboardView from '@/views/DashboardView.vue';
 import LoginView from '@/views/auth/LoginView.vue';    
 import RegisterView from '@/views/auth/RegisterView.vue';
 import NotFound from '@/views/NotFound.vue';
+import Home from '@/views/dashboard/Home.vue';
 
 const routes = [
     {
@@ -13,6 +15,15 @@ const routes = [
         path: '/dashboard',
         component: DashboardView,
         meta: { requiresAuth: true },
+        redirect: '/home',
+        children: [
+            {
+                name: 'home',
+                path: '/home',
+                component: Home,
+            },
+            ...crud,
+        ],
     },
     {
         name: 'login',
