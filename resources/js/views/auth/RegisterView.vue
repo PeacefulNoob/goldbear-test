@@ -43,6 +43,7 @@ export default defineComponent({
     const snackbarMessage = ref('');
     const snackbarColor = ref('error');
 
+    // Toast like notification
     function showToast(message, color = 'error') {
       snackbarMessage.value = message;
       snackbarColor.value = color;
@@ -57,8 +58,8 @@ export default defineComponent({
     };
   },
   methods: {
+    // Handle register form submission
     handleRegister({ email, password, name, repeatPassword }) {
-      console.log('Registering user:', { email, password, name, repeatPassword });
           axios.post('register', {
             name: name, 
             email: email, 
@@ -68,7 +69,7 @@ export default defineComponent({
             .then(res => {
               if(res.data) {
                 this.$store.commit('authData/setToken', res.data.data.token);
-                this.$store.commit('authData/setUser', JSON.stringify(res.data.data.user));
+                this.$store.commit('authData/setUser', res.data.data.user);
                 this.showToast('Registration successful!', 'success');
                 this.$router.push({ name: 'dashboard' });
               }
@@ -80,6 +81,7 @@ export default defineComponent({
                 }
             });
     },
+    // Handle button click to go to login page
     goToLogin() {
       this.$router.push({ name: 'login' });
     },

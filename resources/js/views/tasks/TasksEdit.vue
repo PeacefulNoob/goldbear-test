@@ -26,6 +26,7 @@ import { ref, onMounted } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import TasksForm from '@/views/tasks/TasksForm.vue'
 import axios from '@/libs/axios'
+import { useStore } from 'vuex';
 
 export default {
   name: 'TasksEdit',
@@ -35,6 +36,7 @@ export default {
   setup() {
     const route = useRoute()
     const router = useRouter()
+    const store = useStore();
     const task = ref({
       title: '',
       count: 0,
@@ -43,21 +45,33 @@ export default {
     const infoMessage = ref('');
     const snackbarColor = ref('error');
 
+    // Toast like notification
     function showToast(message, color = 'error') {
       infoMessage.value = message;
       snackbarColor.value = color;
       showSnackbar.value = true;
     }
 
+    // Fetch task from the API
     onMounted(async () => {
       try {
         const response = await axios.get(`tasks/${route.params.id}`)
         task.value = response.data.data
+        const currentUser = store.getters['authData/getUser']
+
+        if (!currentUser || task.value.user_id !== currentUser.id) {
+          showToast('Not authorized to edit this task.', 'error')
+          setTimeout(() => {
+            router.push({ name: 'tasks.index' })
+          }, 1500)
+        }
+
       } catch (error) {
         showToast('Error fetching task data: ' + error.response.data.message, 'error')
       }
     })
 
+    // Handle form submission
     const handleSubmit = async (formData) => {
       try {
         const response = await axios.put(`tasks/${route.params.id}`, formData)

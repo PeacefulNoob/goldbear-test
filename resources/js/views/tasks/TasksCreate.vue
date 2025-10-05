@@ -36,6 +36,7 @@ export default {
     const infoMessage = ref('');
     const snackbarColor = ref('error');
 
+    // Toast like notification
     function showToast(message, color = 'error') {
       infoMessage.value = message;
       snackbarColor.value = color;

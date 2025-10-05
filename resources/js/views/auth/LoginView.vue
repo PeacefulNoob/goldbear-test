@@ -43,6 +43,7 @@ export default defineComponent({
     const infoMessage = ref('');
     const snackbarColor = ref('error');
 
+    // Toast like notification
     function showToast(message, color = 'error') {
       infoMessage.value = message;
       snackbarColor.value = color;
@@ -56,19 +57,21 @@ export default defineComponent({
       showToast,
     };
   },
+  mounted() {
+    // axios.get('/sanctum/csrf-cookie');
+  },
   methods: {
+    // Handle login form submission
     handleLogin({ email, password }) {
           axios.post('login', {email: email, password: password})
             .then(res => {
               if(res.data) {
-                console.error('Login error:', res.data);
                 this.$store.commit('authData/setToken', res.data.data.token);
-                this.$store.commit('authData/setUser', JSON.stringify(res.data.data.user));
+                this.$store.commit('authData/setUser', res.data.data.user);
                 this.showToast('Login successful!', 'success');
                 this.$router.push({ name: 'dashboard' });
               }
             }).catch(error => {
-              console.error('Login error:', error);
                 if (error.response && error.response.data && error.response.data.message) {
                     this.showToast(error.response.data.message, 'error');
                 } else {
@@ -76,6 +79,7 @@ export default defineComponent({
                 }
             });
     },
+    // Handle button click to go to register page
     goToRegister() {
       this.$router.push({ name: 'register' });
     },

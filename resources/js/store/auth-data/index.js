@@ -2,7 +2,7 @@ const authData = {
     namespaced: true,
     state: () => ({
         token: localStorage.getItem("login-token"),
-        user: localStorage.getItem("user"),
+        user: JSON.parse(localStorage.getItem("user")),
     }),
     mutations: {
         setUser(state, user) {

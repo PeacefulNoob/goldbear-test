@@ -30,6 +30,7 @@ class TaskController extends Controller
             'count' => 'required|integer',
         ]);
 
+        $request->merge(['user_id' => auth()->id()]);
         $task = Task::create($request->all());
 
         return $this->successResponse(new TaskResource($task), 'Task created successfully', 201);
@@ -42,6 +43,10 @@ class TaskController extends Controller
 
     public function update(UpdateTaskRequest $request, Task $task)
     {
+        if ($task->user_id !== auth()->id()) {
+            return $this->errorResponse('Unauthorized', 403);
+        }
+
         $task->update($request->all());
 
         return $this->successResponse(new TaskResource($task), 'Task updated successfully', 200);
@@ -49,6 +54,10 @@ class TaskController extends Controller
 
     public function destroy(Task $task)
     {
+        if ($task->user_id !== auth()->id()) {
+            return $this->errorResponse('Unauthorized', 403);
+        }
+
         $task->delete();
 
         return $this->successResponse(null, '', 200);

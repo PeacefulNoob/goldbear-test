@@ -21,6 +21,7 @@ class TaskResource extends JsonResource
             'created_at' => $this->created_at->toDateTimeString(),
             'updated_at' => $this->updated_at->toDateTimeString(),
             'user_name' => $this->user ? $this->user->name : null,
+            'user_id' => $this->user_id,
         ];
     }
 }

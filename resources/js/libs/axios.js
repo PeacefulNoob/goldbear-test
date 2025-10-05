@@ -1,4 +1,5 @@
 import axios from 'axios';
+import Cookies from 'js-cookie';
 
 let csrfTokenTag = document.head.querySelector('meta[name="csrf-token"]');
 let csrfToken = csrfTokenTag ? csrfTokenTag.content : '';
@@ -14,8 +15,16 @@ const axiosIns = axios.create({
   withCredentials: true,
 });
 
+const setCSRFToken = () => axios.get('/sanctum/csrf-cookie', { baseURL: '/' });
+
 axiosIns.interceptors.request.use(
-  config => config,
+  async config => {
+    const needsCSRF = ['post', 'put', 'patch', 'delete'].includes(config.method);
+    if (needsCSRF && !Cookies.get('XSRF-TOKEN')) {
+      await setCSRFToken();
+    }
+    return config;
+  },
   error => Promise.reject(error)
 );
 

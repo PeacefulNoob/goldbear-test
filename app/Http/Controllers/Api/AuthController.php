@@ -6,11 +6,9 @@ use Auth;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Hash;
-
+use Laravel\Sanctum\PersonalAccessToken;
 use App\Traits\ApiResponser;
-
 use App\Http\Requests\StoreUser;
-
 use App\Models\User;
 
 class AuthController extends Controller
@@ -32,6 +30,7 @@ class AuthController extends Controller
             $user = Auth::user(); 
             $token =  $user->createToken('GoldBearToken')->plainTextToken; 
             $userPublic = [
+                "id" => $user->id,
                 "name" => $user->name,
                 "email" => $user->email,
             ];
@@ -55,7 +54,11 @@ class AuthController extends Controller
         ]);
 
         $token =  $user->createToken('GoldBearToken')->plainTextToken; 
+
+        Auth::login($user);
+
         $userPublic = [
+            "id" => $user->id,
             "name" => $user->name,
             "email" => $user->email,
         ];

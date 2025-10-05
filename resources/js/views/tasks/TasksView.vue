@@ -13,11 +13,15 @@
           <v-card-text>
             <div><strong>Title:</strong> {{ task.title }}</div>
             <div><strong>Count:</strong> {{ task.count }}</div>
+            <div><strong>Owner:</strong> {{ task.user_name }}</div>
             <div><strong>Created At:</strong> {{ task.created_at }}</div>
           </v-card-text>
         </v-card>
       </v-col>
     </v-row>
+    <v-snackbar v-model="showSnackbar" :color="snackbarColor" :timeout="3000">
+      {{ infoMessage }}
+    </v-snackbar>
 </template>
 
 <script>
@@ -30,18 +34,33 @@ export default {
   setup() {
     const route = useRoute()
     const task = ref(null)
+    const showSnackbar = ref(false);
+    const infoMessage = ref('');
+    const snackbarColor = ref('error');
 
+    // Toast like notification
+    function showToast(message, color = 'error') {
+      infoMessage.value = message;
+      snackbarColor.value = color;
+      showSnackbar.value = true;
+    }
+
+    // Fetch task from the API
     onMounted(async () => {
       try {
         const response = await axios.get(`tasks/${route.params.id}`)
         task.value = response.data.data
       } catch (error) {
-        console.error('Error fetching task details', error)
+        showToast('Error fetching task details: ' + error.response.data.message, 'error')
       }
     })
 
     return {
-      task,
+      task, 
+      showSnackbar,
+      infoMessage,
+      snackbarColor,
+      showToast, 
     }
   },
 }

@@ -47,6 +47,7 @@ export default {
     }
   },
   methods: {
+    // Handle form submission, send data to parent component
     onSubmit() {
       this.$emit('submit', this.task)
     }

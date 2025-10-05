@@ -15,6 +15,8 @@ return new class extends Migration
             $table->id();
             $table->string('title');
             $table->integer('count');
+            $table->integer('user_id');
+            $table->softDeletes();
             $table->timestamps();
         });
     }
